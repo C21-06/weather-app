@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Dashboard</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 30px;
+            letter-spacing: 2px;
+            opacity: 0.9;
+        }
+
+        .search-form {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .search-form input {
+            flex: 1;
+            padding: 15px 20px;
+            border: none;
+            border-radius: 50px;
+            background: rgba(255,255,255,0.1);
+            color: white;
+            font-size: 1rem;
+            outline: none;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .search-form input::placeholder { color: rgba(255,255,255,0.5); }
+
+        .search-form button {
+            padding: 15px 25px;
+            border: none;
+            border-radius: 50px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .search-form button:hover { transform: scale(1.05); }
+
+        .weather-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.2);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+        }
+
+        .city-name {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .country { opacity: 0.7; margin-bottom: 20px; }
+
+        .weather-icon {
+            width: 100px;
+            height: 100px;
+        }
+
+        .temperature {
+            font-size: 4rem;
+            font-weight: 700;
+            margin: 10px 0;
+        }
+
+        .description {
+            font-size: 1.2rem;
+            opacity: 0.8;
+            text-transform: capitalize;
+            margin-bottom: 30px;
+        }
+
+        .details {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .detail-item {
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            padding: 15px 10px;
+        }
+
+        .detail-value {
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        .detail-label {
+            font-size: 0.75rem;
+            opacity: 0.7;
+            margin-top: 5px;
+        }
+
+        .error {
+            background: rgba(255,100,100,0.2);
+            border: 1px solid rgba(255,100,100,0.4);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            color: #ff6b6b;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌤️ Weather Dashboard</h1>
+
+        <form class="search-form" method="POST">
+            <input type="text" name="city" placeholder="Введи назву міста..." 
+                   value="{{ city or '' }}" required>
+            <button type="submit">Пошук</button>
+        </form>
+
+        {% if error %}
+        <div class="error">
+            <p>❌ {{ error }}</p>
+        </div>
+        {% endif %}
+
+        {% if weather %}
+        <div class="weather-card">
+            <div class="city-name">{{ weather.city }}</div>
+            <div class="country">{{ weather.country }}</div>
+            
+            <img class="weather-icon" 
+                 src="https://openweathermap.org/img/wn/{{ weather.icon }}@2x.png" 
+                 alt="{{ weather.description }}">
+            
+            <div class="temperature">{{ weather.temp }}°C</div>
+            <div class="description">{{ weather.description }}</div>
+
+            <div class="details">
+                <div class="detail-item">
+                    <div class="detail-value">{{ weather.feels_like }}°C</div>
+                    <div class="detail-label">Відчувається</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-value">{{ weather.humidity }}%</div>
+                    <div class="detail-label">Вологість</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-value">{{ weather.wind }} м/с</div>
+                    <div class="detail-label">Вітер</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-value">{{ weather.pressure }}</div>
+                    <div class="detail-label">Тиск (hPa)</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-value">💧</div>
+                    <div class="detail-label">{{ weather.description }}</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-value">🌍</div>
+                    <div class="detail-label">{{ weather.country }}</div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
